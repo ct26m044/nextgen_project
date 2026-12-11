@@ -40,4 +40,12 @@ Die Sessions verlinken auf ihre jeweiligen Detailseiten und umgekehrt können di
 Auch hier verwenden wir CSR, da die Daten statisch vorliegen und über Vue Router anhand der jeweiligen Speaker ID dargestellt werden.  
   
 ### Rendering ADR  
-Die Entscheidung zu den Rendering Strategien sind in docs/schritt2/01-rendering-strategie-adr.md dokumentiert.
+Die Entscheidung zu den Rendering Strategien sind in docs/schritt2/01-rendering-strategie-adr.md dokumentiert.  
+  
+## Schritt 4: AI Reflexion  
+### Person 1 - Armin Zukorlic  
+Überrascht hat mich wie stark AI varriert. Wenn ein Prompt eher unüberlegt geschrieben wird, macht die AI alles Mögliche, um eine Lösung zu finden, egal ob mit einem richtigen oder falschen Weg. Gibt man der AI aber eine ungefähre Richtung ändert sich der Outcome komplett und dies kann entweder positive oder negative Folgen von sich ziehen.  
+  
+  Es gab keine konkrete Stelle wo ich Sachen abgelehnt oder stark verändert habe, jedoch habe ich jedes Mal, wo die AI begonnen hat zu halluzinieren, es bemerkt und versucht in Griff zu bekommen. Dies hat auch funktioniert. Natürlich gab es immer wieder Unstimmigkeiten, aber nie eine klare Ablehnung/Veränderung.  
+  
+AI würde ich in Zukunft nicht bei Test-Cases und bei der reinen Ideenfindung benutzen. Allerdings können diese Bereiche mit klaren Überlegungen auch gut funktionieren.
