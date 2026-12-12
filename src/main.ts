@@ -18,8 +18,11 @@ loadConferenceData()
   })
   .catch(() => {
     // First visit while offline: nothing is cached yet (accepted limitation in the concept)
-    document.getElementById('app')!.textContent =
-      'Das Programm konnte nicht geladen werden. Bitte die Seite einmal mit Internetverbindung öffnen.'
+    const app = document.getElementById('app')
+    if (app) {
+      app.textContent =
+        'Das Programm konnte nicht geladen werden. Bitte die Seite einmal mit Internetverbindung öffnen.'
+    }
   })
 
 /**
@@ -33,9 +36,9 @@ async function warmDataCache(): Promise<void> {
 
   await navigator.serviceWorker.ready
   if (navigator.serviceWorker.controller === null) {
-    await new Promise<void>(resolve =>
-      navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), { once: true })
-    )
+    await new Promise<void>(resolve => {
+      navigator.serviceWorker.addEventListener('controllerchange', () => { resolve() }, { once: true })
+    })
   }
 
   try {

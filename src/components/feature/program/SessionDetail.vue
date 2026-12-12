@@ -7,7 +7,7 @@ defineProps<{ session: SessionDetails }>()
 const dateFormatter = new Intl.DateTimeFormat('de-AT', {
   weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
 })
-const formatDay = (iso: string) => dateFormatter.format(new Date(iso))
+const formatDay = (iso: string): string => dateFormatter.format(new Date(iso))
 </script>
 
 <template>

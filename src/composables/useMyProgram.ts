@@ -1,4 +1,5 @@
 import { computed, readonly, ref, watch } from 'vue'
+import type { ComputedRef, DeepReadonly, Ref } from 'vue'
 
 const STORAGE_KEY = 'pixelflow:my-program:v1'
 const STORAGE_VERSION = 1
@@ -44,7 +45,7 @@ function load(): string[] {
   }
 }
 
-function save(ids: string[]) {
+function save(ids: string[]): void {
   try {
     const value: StoredProgram = { version: STORAGE_VERSION, ids }
     const serialized = JSON.stringify(value)
@@ -56,12 +57,12 @@ function save(ids: string[]) {
   }
 }
 
-function sameIds(a: string[], b: string[]) {
+function sameIds(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((id, i) => id === b[i])
 }
 
 /** Rehydrates from localStorage once, then keeps storage and other tabs in sync. */
-function init() {
+function init(): void {
   if (initialized || typeof window === 'undefined') return
   initialized = true
 
@@ -69,7 +70,7 @@ function init() {
   selectedIds.value = load()
 
   // 2. Persist every change
-  watch(selectedIds, ids => save(ids))
+  watch(selectedIds, ids => { save(ids) })
 
   // 3. Take over changes made in another tab
   window.addEventListener('storage', event => {
@@ -82,14 +83,22 @@ function init() {
   })
 }
 
-export function useMyProgram() {
+export interface MyProgram {
+  selectedIds: Readonly<Ref<DeepReadonly<string[]>>>
+  has: (id: string) => boolean
+  toggle: (id: string) => void
+  count: ComputedRef<number>
+  removeInvalidIds: (validIds: Iterable<string>) => void
+}
+
+export function useMyProgram(): MyProgram {
   init()
 
   function has(id: string): boolean {
     return selectedIds.value.includes(id)
   }
 
-  function toggle(id: string) {
+  function toggle(id: string): void {
     // Always assign a new array so the watcher fires without `deep`
     selectedIds.value = has(id)
       ? selectedIds.value.filter(existing => existing !== id)
@@ -97,7 +106,7 @@ export function useMyProgram() {
   }
 
   /** Removes stored IDs that no longer exist in the conference data. */
-  function removeInvalidIds(validIds: Iterable<string>) {
+  function removeInvalidIds(validIds: Iterable<string>): void {
     const valid = new Set(validIds)
     const cleaned = selectedIds.value.filter(id => valid.has(id))
     if (cleaned.length !== selectedIds.value.length) {

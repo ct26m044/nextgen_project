@@ -17,7 +17,7 @@ const speakerSessions = computed(() => {
 </script>
 
 <template>
-  <main class="speaker-page" v-if="speaker">
+  <main v-if="speaker" class="speaker-page">
     <h1>{{ speaker.name }}</h1>
 
     <p>{{ speaker.title }} – {{ speaker.company }}</p>

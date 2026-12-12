@@ -44,7 +44,22 @@ export async function loadConferenceData(): Promise<void> {
   roomsById = new Map(rooms.map(r => [r.id, r]))
 }
 
-export function useConferenceData() {
+export interface ConferenceData {
+  conference: Conference
+  sessions: Session[]
+  speakers: Speaker[]
+  tracks: Track[]
+  rooms: Room[]
+  getSession: (id: string) => Session | undefined
+  getSpeaker: (id: string) => Speaker | undefined
+  getTrack: (id: string) => Track | undefined
+  getRoom: (id: string) => Room | undefined
+  getSessionSpeakers: (sessionId: string) => Speaker[]
+  getSpeakerSessions: (speakerId: string) => Session[]
+  getSessionDetails: (id: string) => SessionDetails | undefined
+}
+
+export function useConferenceData(): ConferenceData {
   function getSession(id: string): Session | undefined {
     return sessionsById.get(id)
   }

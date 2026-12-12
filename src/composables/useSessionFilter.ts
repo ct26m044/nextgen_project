@@ -1,11 +1,19 @@
 import { ref, computed, toValue } from 'vue'
-import type { MaybeRefOrGetter } from 'vue'
+import type { ComputedRef, MaybeRefOrGetter, Ref } from 'vue'
 import type { Session } from '../types/conference'
 
-export function useSessionFilter(sessions: MaybeRefOrGetter<Session[]>) {
-  const selectedLevel = ref('')
-  const selectedTrack = ref('')
-  const selectedDay = ref('')
+export interface SessionFilter {
+  selectedLevel: Ref<string>
+  selectedTrack: Ref<string>
+  selectedDay: Ref<string>
+  filteredSessions: ComputedRef<Session[]>
+  reset: () => void
+}
+
+export function useSessionFilter(sessions: MaybeRefOrGetter<Session[]>): SessionFilter {
+  const selectedLevel = ref<string>('')
+  const selectedTrack = ref<string>('')
+  const selectedDay = ref<string>('')
 
   const filteredSessions = computed(() => {
     return toValue(sessions).filter(session => {
@@ -22,7 +30,7 @@ export function useSessionFilter(sessions: MaybeRefOrGetter<Session[]>) {
     })
   })
 
-  function reset() {
+  function reset(): void {
     selectedLevel.value = ''
     selectedTrack.value = ''
     selectedDay.value = ''
