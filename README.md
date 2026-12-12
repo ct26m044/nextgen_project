@@ -49,3 +49,10 @@ Die Entscheidung zu den Rendering Strategien sind in docs/schritt2/01-rendering-
   Es gab keine konkrete Stelle wo ich Sachen abgelehnt oder stark verändert habe, jedoch habe ich jedes Mal, wo die AI begonnen hat zu halluzinieren, es bemerkt und versucht in Griff zu bekommen. Dies hat auch funktioniert. Natürlich gab es immer wieder Unstimmigkeiten, aber nie eine klare Ablehnung/Veränderung.  
   
 AI würde ich in Zukunft nicht bei Test-Cases und bei der reinen Ideenfindung benutzen. Allerdings können diese Bereiche mit klaren Überlegungen auch gut funktionieren.
+
+### Person 2 - David Tosa
+Mich hat überrascht, dass AI fähig ist, einen konkreten ESLint und Pre-Commit-Hook von Grund auf einzurichten (zuerst die benötigten dependencies mittels Command im Terminal zum Projekt hinzugefügt, dann alle Regeln konfiguriert und den Code mit dem Linter überprüft), und trotzdem eine deprecated Config-Definition verwendet hat.
+
+Nach dem Einrichten von ESLint, dem Pre-Commit-Hook und dem CI-Workflow hat die AI empfohlen, auf GitHub eine Branch Protection für main einzurichten. Dabei wird der CI-Check als Pflicht-Status-Check festgelegt. Diesen Vorschlag habe ich bewusst nicht umgesetzt. Auslöser war, dass er nicht zu unserem Workflow passt: Wir sind nur zu zweit, arbeiten direkt auf main und sprechen unsere Pushes ab. Auf meine Nachfrage hin stellte sich heraus, dass ein Pflicht-Status-Check direkte Pushes auf main ablehnen würde. Wir müssten also für jede Änderung einen Branch und einen Pull Request anlegen. Für unser kleines Team wäre das nur zusätzlicher Aufwand ohne echten Nutzen.
+
+Ich würde in Zukunft bei der Gestaltung vom 'look and feel' einer App keine KI einsetzen, wenn das Ergebnis einzigartig und nicht generisch wirken soll. Außerdem würde ich keine KI verwenden, um etwas zu testen oder zu verifizieren, das von der KI selbst erstellt oder implementiert wurde (ich würde entweder KI einsetzen, um etwas zu verifizieren, das ich selbst implementiert habe, oder persönlich etwas überprüfen, das von einer KI implementiert wurde).
