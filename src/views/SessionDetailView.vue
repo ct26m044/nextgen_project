@@ -37,19 +37,25 @@ const session = computed(() => getSessionDetails(props.id))
 
 .back-link {
   align-self: flex-start;
-  padding: var(--space-1) var(--space-inline-xs);
-  border-radius: 4px;
-  color: var(--color-action-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-inline-xs);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
   font-family: var(--text-label-font-family);
   font-size: var(--text-label-font-size);
   font-weight: var(--text-label-font-weight);
   line-height: var(--text-label-line-height);
   text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .back-link:hover {
-  color: var(--color-action-primary-hover);
-  text-decoration: underline;
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
 }
 
 .back-link:focus-visible {

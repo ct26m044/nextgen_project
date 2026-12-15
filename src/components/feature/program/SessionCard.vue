@@ -52,8 +52,22 @@ const headingId = computed(() => `session-title-${props.session.id}`)
 }
 
 .session-card h2 {
-  margin-top: 0;
+  margin: 0 0 var(--space-stack-xs);
   color: var(--color-text-primary);
+  font-family: var(--text-h3-font-family);
+  font-size: var(--text-h3-font-size);
+  font-weight: var(--text-h3-font-weight);
+  line-height: var(--line-height-tight);
+}
+
+.session-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.session-link:hover {
+  color: var(--color-action-primary);
 }
 
 .session-link:focus-visible {

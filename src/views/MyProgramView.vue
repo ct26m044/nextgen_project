@@ -37,8 +37,8 @@ const mySessions = computed(() =>
     </template>
 
     <section v-else class="empty">
-      <p>Du hast noch keine Sessions gemerkt.</p>
-      <RouterLink :to="{ name: 'program' }">Zum Konferenzprogramm</RouterLink>
+      <p class="empty-text">Du hast noch keine Sessions gemerkt.</p>
+      <RouterLink class="cta-link" :to="{ name: 'program' }">Zum Konferenzprogramm</RouterLink>
     </section>
   </main>
 </template>
@@ -71,5 +71,33 @@ const mySessions = computed(() =>
   align-items: center;
   gap: var(--space-stack-sm);
   margin-top: var(--space-section-gap);
+}
+
+.empty-text {
+  font-size: var(--font-size-lg);
+}
+
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 6px;
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  font-family: var(--text-button-font-family);
+  font-size: var(--text-button-font-size);
+  font-weight: var(--text-button-font-weight);
+  line-height: var(--text-button-line-height);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cta-link:hover {
+  background: var(--color-action-primary-hover);
+}
+
+.cta-link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 </style>

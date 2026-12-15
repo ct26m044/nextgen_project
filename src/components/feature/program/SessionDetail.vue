@@ -34,7 +34,7 @@ const formatDay = (iso: string): string => dateFormatter.format(new Date(iso))
       <h2>{{ session.speakers.length > 1 ? 'Speaker' : 'Speaker:in' }}</h2>
       <ul class="speakers">
         <li v-for="speaker in session.speakers" :key="speaker.id">
-          <RouterLink :to="'/speakers/' + speaker.id">
+          <RouterLink class="speaker-link" :to="'/speakers/' + speaker.id">
             {{ speaker.name }}
           </RouterLink>
           <span>{{ speaker.title }}, {{ speaker.company }}</span>
@@ -163,6 +163,22 @@ const formatDay = (iso: string): string => dateFormatter.format(new Date(iso))
   font-size: var(--text-body-font-size);
   font-weight: var(--font-weight-semibold);
   line-height: var(--text-body-line-height);
+}
+
+.speaker-link {
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.speaker-link:hover {
+  color: var(--color-action-primary);
+}
+
+.speaker-link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .speakers span {
